@@ -23,15 +23,15 @@
   --font-arizona: 'Playfair Display', 'Times New Roman', serif;
 }
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 html, body {
   overflow-x: hidden;
   max-width: 100%;
-}
-
-* {
-  margin: 0px;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 body {
@@ -40,6 +40,7 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   padding: 27px;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 body.light-theme {
@@ -177,7 +178,6 @@ nav a.active {
   margin-top: -30px;
   overflow: hidden;
   color: white;
-  box-sizing: border-box;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -198,22 +198,23 @@ nav a.active {
 .welcome-banner-content {
   position: relative;
   z-index: 2;
-  padding: 180px 50px 0 50px;
+  padding: 150px 50px 0 50px;
 }
 
 .welcome-banner h1 {
   font-family: var(--font-arizona);
-  font-size: 5rem;
-  margin-bottom: -5px;
+  font-size: 4.5rem;
+  margin-bottom: 5px;
 }
 
 .large-text {
-  font-size: 5rem;
+  font-size: 4.5rem;
   font-weight: bold;
 }
 
 .welcome-banner p {
-  margin-top: -10px;
+  max-width: 800px;
+  font-size: 1.1rem;
 }
 
 .country-header {
@@ -226,26 +227,25 @@ nav a.active {
   background-position: center;
   background-repeat: no-repeat;
   width: 90%;
-  height: 575px;
+  min-height: 500px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  box-sizing: border-box;
   margin-bottom: 30px;
 }
 
 .country-header h1 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   color: var(--chile-red);
   text-align: center;
 }
 
 .country-header p {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: center;
   max-width: 75%;
   margin: 0 auto;
 }
@@ -262,12 +262,10 @@ nav a.active {
 }
 
 .epithet-paragraph {
-  font-family: var(--font-arizona);
+  font-family: 'Roboto', sans-serif;
   color: var(--very-black);
-  font-size: 2.2rem;
   margin: 10px 0 20px;
   text-align: center;
-  line-height: 1.2;
 }
 
 .map-container {
@@ -310,7 +308,6 @@ nav a.active {
   background: var(--light-chile-red);
   color: white;
   padding: 12px 18px;
-  margin: 0;
   border: none;
   border-radius: 4px;
   font-weight: bold;
@@ -328,8 +325,7 @@ nav a.active {
 
 #map-display-box {
   flex: 1.5;
-  min-height: 250px;
-  margin-top: 0;
+  min-height: 280px;
   padding: 20px;
   background: white;
   border: 2px dashed var(--light-chile-red);
@@ -340,7 +336,7 @@ nav a.active {
   width: 100%;
   height: auto;
   max-height: 300px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 6px;
   margin-bottom: 12px;
 }
@@ -351,6 +347,9 @@ nav a.active {
   }
   #map-display-box {
     width: 100%;
+  }
+  .welcome-banner h1, .large-text {
+    font-size: 2.8rem;
   }
 }
 
@@ -584,6 +583,29 @@ nav a.active {
   color: #444;
 }
 
+/* Modern CSS Marquee Replacement */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: var(--sunset-orange);
+  padding: 10px 0;
+  margin-top: 40px;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  display: inline-block;
+  font-size: 2.2rem;
+  font-weight: bold;
+  padding-left: 100%;
+  animation: ticker-scroll 25s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
 footer {
   background: var(--boeing-blue);
   font-weight: bold;
@@ -605,6 +627,46 @@ footer {
   font-size: 0.85rem;
 }
 
+/* Modals */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-box h3 {
+  color: var(--dark-red);
+  margin-bottom: 15px;
+}
+
+.modal-close {
+  margin-top: 15px;
+  background: var(--chile-red);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Cookie Popup */
 .cookie-popup {
   position: fixed;
   bottom: 20px;
@@ -614,7 +676,6 @@ footer {
   color: #0F0F0F;
   padding: 18px 22px;
   border: 2px solid var(--dark-red);
-  border-radius: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -624,12 +685,14 @@ footer {
   font-size: 0.95rem;
   opacity: 0;
   transform: translateY(30px);
+  pointer-events: none;
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .cookie-popup.show {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .cookie-popup p {
@@ -686,7 +749,7 @@ footer {
   }
 }
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -697,21 +760,20 @@ footer {
   </div>
 
   <nav>
-<nav>
-  <a href="javascript:void(0)" id="nav-home" class="active" onclick="showPage('home')">Home Page</a>
-  <a href="javascript:void(0)" id="nav-about" onclick="showPage('about')">About Page</a>
-  <a href="javascript:void(0)" id="nav-login" onclick="redirectToLogin()">Login</a>
+    <a href="javascript:void(0)" id="nav-home" class="active" onclick="showPage('home')">Home Page</a>
+    <a href="javascript:void(0)" id="nav-about" onclick="showPage('about')">About Page</a>
+    <a href="javascript:void(0)" id="nav-login" onclick="redirectToLogin()">Login</a>
 
-  <div id="nav-profile" class="user-profile" style="display: none;">
-    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" class="profile-avatar" title="User Menu" onclick="toggleUserMenu(event)">
-    <div id="profile-dropdown" class="dropdown-menu">
-      <a href="javascript:void(0)" onclick="openAccountSettings()">Account Settings</a>
-      <a href="javascript:void(0)" onclick="openGeneralSettings()">General Settings</a>
-      <div class="dropdown-divider"></div>
-      <a href="javascript:void(0)" onclick="handleLogout()">Log Out</a>
+    <div id="nav-profile" class="user-profile" style="display: none;">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" class="profile-avatar" title="User Menu" onclick="toggleUserMenu(event)">
+      <div id="profile-dropdown" class="dropdown-menu">
+        <a href="javascript:void(0)" onclick="openAccountSettings()">Account Settings</a>
+        <a href="javascript:void(0)" onclick="openGeneralSettings()">General Settings</a>
+        <div class="dropdown-divider"></div>
+        <a href="javascript:void(0)" onclick="handleLogout()">Log Out</a>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 </header> 
 
 <div class="container">
@@ -731,9 +793,9 @@ footer {
 
       <div class="epithet">"Land of Poets"</div>
       <div class="epithet-paragraph">
-      <p>
-        <b>Chile</b>, officially the <i>Republic of Chile</i>, is a long, narrow country in South America squeezed between the Andes Mountains and the Pacific Ocean. Known for its incredible natural beauty, hyper-arid deserts, spectacular ice fields, rich culture, and warm hospitality, Chile offers an incredible journey across unique ecosystems and centuries of history.
-      </p>
+        <p>
+          <b>Chile</b>, officially the <i>Republic of Chile</i>, is a long, narrow country in South America squeezed between the Andes Mountains and the Pacific Ocean. Known for its incredible natural beauty, hyper-arid deserts, spectacular ice fields, rich culture, and warm hospitality, Chile offers an incredible journey across unique ecosystems and centuries of history.
+        </p>
       </div>
     </div>
 
@@ -743,7 +805,7 @@ footer {
 
       <div class="interactive-map">
         <div class="pins-list">
-          <button class="pin-btn" onclick="inspectPin('General Carrera Lakes','Aysen Region, Southern Chile','A stunning turquoise-blue glacial lake in Patagonia that is surrounded by mountains, famous for its Marble Caves.','https://i.ibb.co/TxzRY8Tc/774349893-2158242465123214-5518452098261127924-n.jpg')">
+          <button class="pin-btn" onclick="inspectPin('General Carrera Lakes','Aysén Region, Southern Chile','A stunning turquoise-blue glacial lake in Patagonia that is surrounded by mountains, famous for its Marble Caves.','https://i.ibb.co/TxzRY8Tc/774349893-2158242465123214-5518452098261127924-n.jpg')">
             📍 General Carrera Lakes
           </button>
 
@@ -865,7 +927,7 @@ footer {
 
     <h2 class="section-title">References (APA 7th Edition)</h2>
 
-    <div style="background:white;padding:20px;border-radius:10px;">
+    <div style="background:white;padding:20px 35px;border-radius:10px;">
       <ol>
         <li>Subsecretaría de Turismo de Chile. (2024). <i>Chile travel guide and official tourism registry.</i> Government of Chile.</li>
         <li>Consejo de Monumentos Nacionales de Chile. (2023). <i>Patrimonio histórico y natural de Chile.</i> Ministerio de las Culturas, las Artes y el Patrimonio.</li>
@@ -963,32 +1025,53 @@ footer {
   </section>
 </div>
 
-<marquee behavior="scroll" direction="left" scrollamount="10" style="font-size: 2.7rem; padding: 3px; background: var(--sunset-orange); margin-top: 40px;">
-  🇨🇱 
-  <span style="color: var(--very-black);">DISCOVER</span>
-  <span style="color: var(--boeing-blue);">CHILE</span>
-  <span style="color: var(--bg-light);">—</span>
-  <span style="color: var(--very-black);">From</span>
-  <span style="color: var(--boeing-blue);">the</span>
-  <span style="color: var(--bg-light);">dry</span>
-  <span style="color: var(--very-black);">sands</span>
-  <span style="color: var(--boeing-blue);">of</span>
-  <span style="color: var(--bg-light);">the</span>
-  <span style="color: var(--very-black);">Atacama</span>
-  <span style="color: var(--boeing-blue);">Desert</span>
-  <span style="color: var(--bg-light);">to</span>
-  <span style="color: var(--very-black);">the</span>
-  <span style="color: var(--boeing-blue);">frozen</span>
-  <span style="color: var(--bg-light);">peaks</span>
-  <span style="color: var(--very-black);">of</span>
-  <span style="color: var(--boeing-blue);">Patagonia,</span>
-  <span style="color: var(--bg-light);">explore</span>
-  <span style="color: var(--very-black);">the</span>
-  <span style="color: var(--boeing-blue);">Land</span>
-  <span style="color: var(--bg-light);">of</span>
-  <span style="color: var(--very-black);">Poets!</span>
-  🇨🇱
-</marquee>
+<!-- Settings Modals -->
+<div id="accountModal" class="modal-overlay" onclick="closeModals(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>Account Settings</h3>
+    <p id="user-email-display">Logged in as: Guest</p>
+    <button class="modal-close" onclick="document.getElementById('accountModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<div id="generalModal" class="modal-overlay" onclick="closeModals(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>General Settings</h3>
+    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+      <input type="checkbox" id="theme-toggle" onchange="toggleLightTheme()"> Enable Bright White Background
+    </label>
+    <button class="modal-close" onclick="document.getElementById('generalModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker-content">
+    🇨🇱 
+    <span style="color: var(--very-black);">DISCOVER</span>
+    <span style="color: var(--boeing-blue);">CHILE</span>
+    <span style="color: var(--bg-light);">—</span>
+    <span style="color: var(--very-black);">From</span>
+    <span style="color: var(--boeing-blue);">the</span>
+    <span style="color: var(--bg-light);">dry</span>
+    <span style="color: var(--very-black);">sands</span>
+    <span style="color: var(--boeing-blue);">of</span>
+    <span style="color: var(--bg-light);">the</span>
+    <span style="color: var(--very-black);">Atacama</span>
+    <span style="color: var(--boeing-blue);">Desert</span>
+    <span style="color: var(--bg-light);">to</span>
+    <span style="color: var(--very-black);">the</span>
+    <span style="color: var(--boeing-blue);">frozen</span>
+    <span style="color: var(--bg-light);">peaks</span>
+    <span style="color: var(--very-black);">of</span>
+    <span style="color: var(--boeing-blue);">Patagonia,</span>
+    <span style="color: var(--bg-light);">explore</span>
+    <span style="color: var(--very-black);">the</span>
+    <span style="color: var(--boeing-blue);">Land</span>
+    <span style="color: var(--bg-light);">of</span>
+    <span style="color: var(--very-black);">Poets!</span>
+    🇨🇱
+  </div>
+</div>
 
 <div id="cookie-popup" class="cookie-popup">
   <p>We use cookies to understand how you interact with the site. By clicking "Accept", you agree to the use of cookies. <a href="javascript:void(0)" onclick="alert('This site uses cookies for session management and project functionality.')">Policy</a></p>
@@ -1004,15 +1087,11 @@ footer {
 </footer>
 
 <script>
-const SUPABASE_URL = "https://zxlczdemkzczupfxcmuy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_4QJMxVQMhn3CpnWDq9l0Kg__mLgoBL3";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  
-  let currentCarouselIndex = 0;
+  const SUPABASE_URL = "https://zxlczdemkzczupfxcmuy.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_4QJMxVQMhn3CpnWDq9l0Kg__mLgoBL3";
+  const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-  const accountModal = document.getElementById('accountModal');
-  const generalModal = document.getElementById('generalModal');
-  const welcomeText = document.getElementById('welcome-text');
+  let currentCarouselIndex = 0;
 
   // Page Navigation Handler
   function showPage(pageId) {
@@ -1032,255 +1111,133 @@ const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       navHome.classList.remove('active');
       navAbout.classList.add('active');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Login Navigation
-  function redirectToLogin() {
-    window.location.href = 'Login';
+  // Interactive Map Pin Inspector
+  function inspectPin(title, location, description, imgUrl) {
+    const displayBox = document.getElementById('map-display-box');
+    displayBox.innerHTML = `
+      <img src="${imgUrl}" alt="${title}">
+      <h3 style="color: var(--chile-red); margin-bottom: 5px;">${title}</h3>
+      <p style="font-size: 0.9rem; color: var(--boeing-blue); font-weight: bold; margin-bottom: 8px;">📍 ${location}</p>
+      <p style="font-size: 0.95rem;">${description}</p>
+    `;
   }
 
-  // Profile Dropdown Toggle
+  // Carousel Logic
+  function moveCarousel(direction) {
+    const track = document.getElementById('carouselTrack');
+    const cards = document.querySelectorAll('.carousel-card');
+    if (!track || cards.length === 0) return;
+
+    let visibleCards = 3;
+    if (window.innerWidth <= 600) visibleCards = 1;
+    else if (window.innerWidth <= 900) visibleCards = 2;
+
+    const maxIndex = Math.max(0, cards.length - visibleCards);
+    currentCarouselIndex += direction;
+
+    if (currentCarouselIndex < 0) currentCarouselIndex = maxIndex;
+    if (currentCarouselIndex > maxIndex) currentCarouselIndex = 0;
+
+    const cardWidth = cards[0].offsetWidth + 20; // card width + 20px gap
+    track.style.transform = `translateX(-${currentCarouselIndex * cardWidth}px)`;
+  }
+
+  window.addEventListener('resize', () => {
+    currentCarouselIndex = 0;
+    const track = document.getElementById('carouselTrack');
+    if (track) track.style.transform = 'translateX(0px)';
+  });
+
+  // Profile Dropdown & Modals
   function toggleUserMenu(event) {
     event.stopPropagation();
-    const dropdown = document.getElementById('profile-dropdown');
-    if (dropdown) dropdown.classList.toggle('show');
+    document.getElementById('profile-dropdown').classList.toggle('show');
   }
 
-  // Close dropdown on outside click
-  window.addEventListener('click', (e) => {
+  window.addEventListener('click', () => {
     const dropdown = document.getElementById('profile-dropdown');
     if (dropdown && dropdown.classList.contains('show')) {
       dropdown.classList.remove('show');
     }
   });
 
-  // Open Settings Placeholder Handlers
   function openAccountSettings() {
-    if (accountModal) {
-      accountModal.style.display = 'flex';
-    } else {
-      alert('Account Settings modal is not present on this page.');
-    }
+    document.getElementById('accountModal').style.display = 'flex';
   }
 
   function openGeneralSettings() {
-    if (generalModal) {
-      generalModal.style.display = 'flex';
-    } else {
-      alert('General Settings modal is not present on this page.');
+    document.getElementById('generalModal').style.display = 'flex';
+  }
+
+  function closeModals(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+      event.target.style.display = 'none';
     }
   }
 
-  // Logout Functionality
-  function handleLogout() {
-    localStorage.removeItem('currentUser');
-    localStorage.setItem('isLoggedIn', 'false');
-    alert('Logged out successfully.');
+  function toggleLightTheme() {
+    document.body.classList.toggle('light-theme');
+  }
+
+  // Supabase Auth Session Check & Redirects
+  function redirectToLogin() {
+    window.location.href = 'login.html';
+  }
+
+  async function checkUserSession() {
+    if (!supabaseClient) return;
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const loginBtn = document.getElementById('nav-login');
+    const profileDiv = document.getElementById('nav-profile');
+    const welcomeText = document.getElementById('welcome-text');
+    const emailDisplay = document.getElementById('user-email-display');
+
+    if (session && session.user) {
+      loginBtn.style.display = 'none';
+      profileDiv.style.display = 'inline-flex';
+      const userName = session.user.user_metadata?.full_name || session.user.email.split('@')[0];
+      welcomeText.innerHTML = `Welcome, <span class="large-text">${userName}!</span>`;
+      if (emailDisplay) emailDisplay.textContent = `Logged in as: ${session.user.email}`;
+    } else {
+      loginBtn.style.display = 'inline-block';
+      profileDiv.style.display = 'none';
+    }
+  }
+
+  async function handleLogout() {
+    if (supabaseClient) {
+      await supabaseClient.auth.signOut();
+    }
     window.location.reload();
   }
 
-  // Interactive Map Inspector
-  function inspectPin(title, location, description, imageUrl) {
-    const displayBox = document.getElementById('map-display-box');
-    if (displayBox) {
-      displayBox.innerHTML = `
-        <img src="${imageUrl}" alt="${title}">
-        <h3 style="color: var(--chile-red); margin-bottom: 5px;">${title}</h3>
-        <p><strong>Location:</strong> ${location}</p>
-        <p style="margin-top: 8px;">${description}</p>
-      `;
-    }
-  }
-
-  // Natural Landscapes Carousel Control
-  function moveCarousel(direction) {
-    const track = document.getElementById('carouselTrack');
-    if (!track) return;
-
-    const cards = track.querySelectorAll('.carousel-card');
-    const totalCards = cards.length;
-    
-    // Determine visible cards based on screen size
-    let cardsVisible = 3;
-    if (window.innerWidth <= 600) {
-      cardsVisible = 1;
-    } else if (window.innerWidth <= 900) {
-      cardsVisible = 2;
-    }
-
-    const maxIndex = totalCards - cardsVisible;
-    currentCarouselIndex += direction;
-
-    if (currentCarouselIndex < 0) {
-      currentCarouselIndex = 0;
-    } else if (currentCarouselIndex > maxIndex) {
-      currentCarouselIndex = maxIndex;
-    }
-
-    const cardWidth = cards[0].offsetWidth + 20; // 20px gap
-    track.style.transform = `translateX(-${currentCarouselIndex * cardWidth}px)`;
-  }
-
-  // Close Modals Helper
-  function closeModals() {
-    if (accountModal) accountModal.style.display = 'none';
-    if (generalModal) generalModal.style.display = 'none';
-  }
-
-  // Page Load Initialization
+  // Cookie Banner Logic
   document.addEventListener('DOMContentLoaded', () => {
-    // Session State Management
-    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' || !!currentUser;
-    const navLogin = document.getElementById('nav-login');
-    const navProfile = document.getElementById('nav-profile');
+    checkUserSession();
 
-    if (isLoggedIn && currentUser) {
-      if (navLogin) navLogin.style.display = 'none';
-      if (navProfile) navProfile.style.display = 'inline-flex';
-      if (welcomeText) {
-        welcomeText.innerHTML = `Welcome back, <span class="large-text">${currentUser.fullName || 'Explorer'}!</span>`;
-      }
-
-      // Populate Settings Inputs if available
-      const accName = document.getElementById('accName');
-      const accEmail = document.getElementById('accEmail');
-      if (accName) accName.value = currentUser.fullName || '';
-      if (accEmail) accEmail.value = currentUser.email || '';
-    } else {
-      if (navLogin) navLogin.style.display = 'inline-block';
-      if (navProfile) navProfile.style.display = 'none';
-    }
-
-    // General Preferences Application
-    const generalSettings = JSON.parse(localStorage.getItem('generalSettings'));
-    if (generalSettings) {
-      const themeSelect = document.getElementById('themeSelect');
-      const currencySelect = document.getElementById('currencySelect');
-      const notifications = document.getElementById('notifications');
-
-      if (themeSelect) themeSelect.value = generalSettings.theme || 'dark';
-      if (currencySelect) currencySelect.value = generalSettings.currency || 'CLP';
-      if (notifications) notifications.value = generalSettings.notifications || 'enabled';
-
-      if (generalSettings.theme === 'light') {
-        document.body.classList.add('light-theme');
-      } else {
-        document.body.classList.remove('light-theme');
-      }
-    }
-
-    // Cookie Banner Handling
     const cookiePopup = document.getElementById('cookie-popup');
     const acceptBtn = document.getElementById('accept-cookie-btn');
     const declineBtn = document.getElementById('decline-cookie-btn');
 
-    if (cookiePopup && !localStorage.getItem('cookieConsent')) {
+    if (!localStorage.getItem('cookieConsent')) {
       setTimeout(() => {
         cookiePopup.classList.add('show');
-      }, 1000);
+      }, 600);
     }
 
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'accepted');
-        if (cookiePopup) cookiePopup.classList.remove('show');
-      });
-    }
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'accepted');
+      cookiePopup.classList.remove('show');
+    });
 
-    if (declineBtn) {
-      declineBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'declined');
-        if (cookiePopup) cookiePopup.classList.remove('show');
-      });
-    }
+    declineBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'declined');
+      cookiePopup.classList.remove('show');
+    });
   });
-
-  // Modal Control Triggers
-  const openAccountBtn = document.getElementById('openAccountSettings');
-  if (openAccountBtn) {
-    openAccountBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (accountModal) accountModal.style.display = 'flex';
-    });
-  }
-
-  const openGeneralBtn = document.getElementById('openGeneralSettings');
-  if (openGeneralBtn) {
-    openGeneralBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (generalModal) generalModal.style.display = 'flex';
-    });
-  }
-
-  // Dismiss modal on backdrop click
-  window.addEventListener('click', (event) => {
-    if (event.target === accountModal || event.target === generalModal) {
-      closeModals();
-    }
-  });
-
-  // Account Settings Form Submit
-  const accountForm = document.getElementById('accountSettingsForm');
-  if (accountForm) {
-    accountForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let currentUser = JSON.parse(localStorage.getItem('currentUser'));
-      let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
-
-      const updatedName = document.getElementById('accName').value.trim();
-      const updatedPassword = document.getElementById('accPassword').value;
-
-      if (currentUser) {
-        currentUser.fullName = updatedName;
-        if (updatedPassword) currentUser.password = updatedPassword;
-
-        users = users.map(user => user.email === currentUser.email ? currentUser : user);
-
-        localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        localStorage.setItem('registeredUsers', JSON.stringify(users));
-
-        if (welcomeText) {
-          welcomeText.innerHTML = `Welcome back, <span class="large-text">${currentUser.fullName}!</span>`;
-        }
-        alert('Account settings updated successfully!');
-        closeModals();
-      }
-    });
-  }
-
-  // General Settings Form Submit
-  const generalForm = document.getElementById('generalSettingsForm');
-  if (generalForm) {
-    generalForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const theme = document.getElementById('themeSelect').value;
-      const currency = document.getElementById('currencySelect').value;
-      const notifications = document.getElementById('notifications').value;
-
-      const generalSettings = { theme, currency, notifications };
-      localStorage.setItem('generalSettings', JSON.stringify(generalSettings));
-
-      if (theme === 'light') {
-        document.body.classList.add('light-theme');
-      } else {
-        document.body.classList.remove('light-theme');
-      }
-
-      alert('General settings saved!');
-      closeModals();
-    });
-  }
-
-  const logoutBtn = document.getElementById('logoutBtn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      handleLogout();
-    });
-  }
 </script>
-
 </body>
 </html>
